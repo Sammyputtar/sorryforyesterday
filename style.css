@@ -1,0 +1,1028 @@
+/* =========================
+   GLOBAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "DM Sans", sans-serif;
+
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            rgba(189, 235, 255, 0.7),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 80% 80%,
+            rgba(200, 247, 197, 0.65),
+            transparent 35%
+        ),
+        #f8fdff;
+
+    color: #31545b;
+
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* =========================
+   FLOATING PARTICLES
+========================= */
+
+#particles {
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 0;
+
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+
+    bottom: -40px;
+
+    font-size: 18px;
+
+    opacity: 0;
+
+    animation: floatUp linear forwards;
+
+    user-select: none;
+}
+
+@keyframes floatUp {
+
+    0% {
+        transform:
+            translateY(0)
+            rotate(0deg)
+            scale(0.7);
+
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.7;
+    }
+
+    90% {
+        opacity: 0.7;
+    }
+
+    100% {
+        transform:
+            translateY(-110vh)
+            rotate(360deg)
+            scale(1.2);
+
+        opacity: 0;
+    }
+}
+
+
+/* =========================
+   INTRO
+========================= */
+
+.screen {
+    min-height: 100vh;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+
+    z-index: 1;
+
+    padding: 30px;
+}
+
+.intro-content {
+    text-align: center;
+
+    max-width: 650px;
+
+    animation: introAppear 1.4s ease;
+}
+
+@keyframes introAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.tiny-heart {
+    font-size: 45px;
+
+    color: #77cde9;
+
+    margin-bottom: 20px;
+
+    animation: heartbeat 2s infinite;
+}
+
+@keyframes heartbeat {
+
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+.small-text {
+    color: #78a9b4;
+
+    font-size: 14px;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    margin-bottom: 15px;
+}
+
+.intro-content h1 {
+    font-family: "Pacifico", cursive;
+
+    font-size: clamp(55px, 10vw, 100px);
+
+    font-weight: 400;
+
+    color: #4f9fc0;
+
+    line-height: 1.1;
+}
+
+.intro-content h1 span {
+    display: inline-block;
+
+    animation: floatHeart 3s ease-in-out infinite;
+}
+
+@keyframes floatHeart {
+
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-10px) rotate(5deg);
+    }
+}
+
+.intro-subtitle {
+    margin-top: 20px;
+
+    color: #70969c;
+
+    font-size: 18px;
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+.main-button,
+.soft-button {
+    border: none;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.main-button {
+    margin-top: 40px;
+
+    padding: 17px 32px;
+
+    border-radius: 100px;
+
+    background: #a8e6cf;
+
+    color: #31545b;
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    box-shadow:
+        0 10px 30px rgba(100, 180, 170, 0.2);
+}
+
+.main-button:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 15px 35px rgba(100, 180, 170, 0.3);
+}
+
+.main-button:active {
+    transform: scale(0.96);
+}
+
+
+/* =========================
+   MAIN
+========================= */
+
+main {
+    position: relative;
+
+    z-index: 1;
+}
+
+.section {
+    min-height: 100vh;
+
+    padding: 120px 25px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-direction: column;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    text-align: center;
+
+    position: relative;
+}
+
+.hero-glow {
+    position: absolute;
+
+    width: 500px;
+
+    height: 500px;
+
+    border-radius: 50%;
+
+    background: rgba(170, 230, 250, 0.2);
+
+    filter: blur(60px);
+
+    z-index: -1;
+}
+
+.eyebrow {
+    color: #72aeb8;
+
+    text-transform: uppercase;
+
+    letter-spacing: 3px;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    margin-bottom: 25px;
+}
+
+.hero h2 {
+    font-size: clamp(55px, 10vw, 110px);
+
+    line-height: 0.95;
+
+    color: #3d6871;
+}
+
+.hero h2 span {
+    display: block;
+
+    color: #74e993;
+}
+
+.hero-text {
+    max-width: 550px;
+
+    margin-top: 35px;
+
+    font-size: 19px;
+
+    line-height: 1.8;
+
+    color: #719096;
+}
+
+.scroll-hint {
+    margin-top: 80px;
+
+    color: #8aadb3;
+
+    font-size: 12px;
+
+    text-transform: uppercase;
+
+    letter-spacing: 2px;
+}
+
+.arrow {
+    margin-top: 10px;
+
+    font-size: 22px;
+
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(8px);
+    }
+}
+
+
+/* =========================
+   APOLOGY
+========================= */
+
+.apology {
+    background:
+        linear-gradient(
+            180deg,
+            transparent,
+            rgba(200, 247, 197, 0.18),
+            transparent
+        );
+}
+
+.section-label {
+    font-size: 13px;
+
+    color: #72aeb8;
+
+    text-transform: uppercase;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 25px;
+
+    text-align: center;
+}
+
+.apology-card {
+    max-width: 700px;
+
+    padding: 60px;
+
+    border-radius: 35px;
+
+    text-align: center;
+
+    background:
+        rgba(255, 255, 255, 0.65);
+
+    backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(150, 220, 230, 0.25);
+
+    box-shadow:
+        0 30px 80px rgba(80, 150, 160, 0.12);
+}
+
+.apology-heart {
+    font-size: 45px;
+
+    margin-bottom: 20px;
+}
+
+.apology-card h2 {
+    font-family: "Pacifico", cursive;
+
+    font-size: 48px;
+
+    font-weight: 400;
+
+    color: #5da7c4;
+
+    margin-bottom: 35px;
+}
+
+.apology-card p {
+    font-size: 17px;
+
+    line-height: 1.9;
+
+    color: #69898f;
+
+    margin-bottom: 20px;
+}
+
+.strong-message {
+    color: #4f9a8c !important;
+
+    font-weight: 600;
+
+    font-size: 19px !important;
+
+    margin-top: 30px;
+}
+
+.soft-button {
+    margin-top: 15px;
+
+    background: #c8f7c5;
+
+    color: #47766e;
+
+    padding: 14px 24px;
+
+    border-radius: 100px;
+
+    font-weight: 600;
+}
+
+.soft-button:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 10px 25px rgba(100, 190, 160, 0.2);
+}
+
+.hug-message {
+    max-height: 0;
+
+    opacity: 0;
+
+    overflow: hidden;
+
+    transition:
+        max-height 0.6s ease,
+        opacity 0.6s ease,
+        margin 0.6s ease;
+}
+
+.hug-message.show {
+    max-height: 150px;
+
+    opacity: 1;
+
+    margin-top: 25px;
+
+    color: #5b9990;
+
+    line-height: 1.7;
+}
+
+
+/* =========================
+   CARDS
+========================= */
+
+.cards-section {
+    min-height: 110vh;
+
+    text-align: center;
+
+    overflow: hidden;
+}
+
+.section-title {
+    font-size: clamp(35px, 6vw, 60px);
+
+    color: #4c777f;
+
+    margin-bottom: 10px;
+}
+
+.section-description {
+    color: #87a5aa;
+
+    margin-bottom: 40px;
+}
+
+.card-area {
+    width: min(90vw, 430px);
+
+    height: 500px;
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+#cardStack {
+    width: 100%;
+
+    height: 100%;
+
+    position: relative;
+}
+
+
+/* =========================
+   INDIVIDUAL CARD
+========================= */
+
+.love-card {
+    position: absolute;
+
+    width: 100%;
+
+    height: 390px;
+
+    left: 0;
+
+    top: 50px;
+
+    border-radius: 30px;
+
+    padding: 45px 35px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    cursor: pointer;
+
+    user-select: none;
+
+    transition:
+        transform 0.45s cubic-bezier(.2,.8,.2,1),
+        box-shadow 0.3s ease;
+
+    border: 1px solid rgba(255,255,255,0.8);
+
+    box-shadow:
+        0 25px 60px rgba(80, 140, 150, 0.15);
+}
+
+
+/*
+    Creates the little stacked-card effect.
+*/
+
+.love-card:nth-child(1) {
+    z-index: 10;
+}
+
+.love-card:nth-child(2) {
+    z-index: 9;
+}
+
+.love-card:nth-child(3) {
+    z-index: 8;
+}
+
+.love-card:nth-child(4) {
+    z-index: 7;
+}
+
+.love-card:nth-child(5) {
+    z-index: 6;
+}
+
+.love-card:nth-child(6) {
+    z-index: 5;
+}
+
+.love-card:nth-child(7) {
+    z-index: 4;
+}
+
+.love-card:nth-child(8) {
+    z-index: 3;
+}
+
+
+/*
+    Every card gets a slightly different
+    starting position.
+*/
+
+.love-card:nth-child(2) {
+    transform: rotate(3deg) translateY(7px) scale(0.98);
+}
+
+.love-card:nth-child(3) {
+    transform: rotate(-4deg) translateY(12px) scale(0.96);
+}
+
+.love-card:nth-child(4) {
+    transform: rotate(5deg) translateY(17px) scale(0.94);
+}
+
+.love-card:nth-child(5) {
+    transform: rotate(-5deg) translateY(22px) scale(0.92);
+}
+
+.love-card:nth-child(6) {
+    transform: rotate(4deg) translateY(27px) scale(0.90);
+}
+
+.love-card:nth-child(7) {
+    transform: rotate(-3deg) translateY(32px) scale(0.88);
+}
+
+.love-card:nth-child(8) {
+    transform: rotate(6deg) translateY(37px) scale(0.86);
+}
+
+
+/* CARD COLORS */
+
+.card-blue {
+    background: linear-gradient(
+        135deg,
+        #dff6ff,
+        #bdeaff
+    );
+}
+
+.card-green {
+    background: linear-gradient(
+        135deg,
+        #e8ffe5,
+        #c8f7c5
+    );
+}
+
+.card-mint {
+    background: linear-gradient(
+        135deg,
+        #dcfff3,
+        #b9eedf
+    );
+}
+
+
+/* CARD CONTENT */
+
+.card-icon {
+    font-size: 55px;
+
+    margin-bottom: 25px;
+}
+
+.card-title {
+    font-size: 29px;
+
+    color: #4c747c;
+
+    margin-bottom: 20px;
+
+    font-weight: 700;
+}
+
+.card-text {
+    font-size: 16px;
+
+    line-height: 1.7;
+
+    color: #63858b;
+
+    max-width: 300px;
+}
+
+.card-tap {
+    position: absolute;
+
+    bottom: 25px;
+
+    font-size: 12px;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    color: #79a6ad;
+}
+
+
+/*
+    Flick animation.
+*/
+
+.love-card.flick-left {
+    transform:
+        translate(
+            -120vw,
+            -30vh
+        )
+        rotate(-45deg)
+        scale(0.7);
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition:
+        transform 0.7s cubic-bezier(.65,-0.1,.9,.3),
+        opacity 0.5s ease;
+}
+
+.love-card.flick-right {
+    transform:
+        translate(
+            120vw,
+            -25vh
+        )
+        rotate(45deg)
+        scale(0.7);
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition:
+        transform 0.7s cubic-bezier(.65,-0.1,.9,.3),
+        opacity 0.5s ease;
+}
+
+.love-card.flick-up {
+    transform:
+        translate(
+            10vw,
+            -120vh
+        )
+        rotate(20deg)
+        scale(0.6);
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition:
+        transform 0.7s cubic-bezier(.65,-0.1,.9,.3),
+        opacity 0.5s ease;
+}
+
+
+/* remaining counter */
+
+#cardsRemaining {
+    margin-top: 20px;
+
+    color: #7fa1a7;
+
+    font-size: 14px;
+}
+
+
+/* =========================
+   FINAL SECTION
+========================= */
+
+.final-section {
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(180, 235, 255, 0.35),
+            transparent 55%
+        );
+
+    text-align: center;
+}
+
+.final-content {
+    max-width: 650px;
+}
+
+.final-sparkles {
+    font-size: 30px;
+
+    color: #77c7a9;
+
+    letter-spacing: 12px;
+
+    margin-bottom: 30px;
+
+    animation: sparkle 2s infinite;
+}
+
+@keyframes sparkle {
+
+    0%, 100% {
+        opacity: 0.5;
+
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+
+        transform: scale(1.15);
+    }
+}
+
+.final-content h2 {
+    font-family: "Pacifico", cursive;
+
+    font-size: clamp(45px, 8vw, 80px);
+
+    font-weight: 400;
+
+    color: #5da8c3;
+
+    margin-bottom: 20px;
+}
+
+.final-content > p {
+    color: #729197;
+
+    font-size: 18px;
+
+    line-height: 1.8;
+}
+
+.final-love {
+    margin-top: 30px;
+
+    font-size: 22px !important;
+
+    color: #5b8f86 !important;
+}
+
+.big-heart {
+    font-size: 75px;
+
+    margin: 35px 0;
+
+    animation: heartbeat 2s infinite;
+}
+
+.final-message {
+    font-size: 18px !important;
+
+    line-height: 2 !important;
+}
+
+.final-content h3 {
+    margin-top: 40px;
+
+    font-family: "Pacifico", cursive;
+
+    font-size: 40px;
+
+    font-weight: 400;
+
+    color: #4d9d91;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    text-align: center;
+
+    padding: 40px 20px;
+
+    color: #8caaaf;
+
+    font-size: 13px;
+}
+
+
+/* =========================
+   MUSIC BUTTON
+========================= */
+
+.music-button {
+    position: fixed;
+
+    bottom: 25px;
+
+    right: 25px;
+
+    width: 48px;
+
+    height: 48px;
+
+    border-radius: 50%;
+
+    border: none;
+
+    background: rgba(255,255,255,0.8);
+
+    backdrop-filter: blur(10px);
+
+    color: #5da8c3;
+
+    font-size: 20px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 10px 30px rgba(70,130,140,0.15);
+
+    z-index: 100;
+
+    transition:
+        transform 0.2s ease;
+}
+
+.music-button:hover {
+    transform: scale(1.1);
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    .section {
+        padding: 90px 18px;
+    }
+
+    .apology-card {
+        padding: 40px 25px;
+    }
+
+    .apology-card h2 {
+        font-size: 40px;
+    }
+
+    .card-area {
+        height: 470px;
+    }
+
+    .love-card {
+        height: 370px;
+
+        padding: 35px 25px;
+    }
+
+    .card-title {
+        font-size: 25px;
+    }
+
+    .card-text {
+        font-size: 15px;
+    }
+
+    .intro-content h1 {
+        font-size: 60px;
+    }
+
+    .music-button {
+        bottom: 15px;
+
+        right: 15px;
+    }
+}
